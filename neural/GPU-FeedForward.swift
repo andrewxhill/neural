@@ -38,7 +38,7 @@ public extension FeedfowardNeuralNetwork {
    - Parameter target: Target output of the network.
    - Returns: The changes in the weights and biases of the network.
    */
-  fileprivate func gpuBackprop(_ input: [Float], target: [Float]) -> ([[Float]], [[Float]]){
+  func gpuBackprop(_ input: [Float], target: [Float]) -> ([[Float]], [[Float]]){
     //Build namblaW and namblaB
     var nablaW = [[Float]]()
     var nablaB = [[Float]]()
