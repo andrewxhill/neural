@@ -7,9 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		674426C8E22C268615924D6D /* Pods_neural.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABE6B883336B87A8D9D33EA3 /* Pods_neural.framework */; };
 		A20E4AD51ECCBCAE00D1034D /* neural.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20E4ACB1ECCBCAE00D1034D /* neural.framework */; };
 		A20E4ADA1ECCBCAE00D1034D /* neuralTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20E4AD91ECCBCAE00D1034D /* neuralTests.swift */; };
 		A20E4ADC1ECCBCAE00D1034D /* neural.h in Headers */ = {isa = PBXBuildFile; fileRef = A20E4ACE1ECCBCAE00D1034D /* neural.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		EE9491C84C2A7E3D40C6B74B /* Pods_neuralTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 264CE4A96B2D85C2D526C17A /* Pods_neuralTests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -23,12 +25,18 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		264CE4A96B2D85C2D526C17A /* Pods_neuralTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_neuralTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		67A072C92B6FC4F91A42CA3C /* Pods-neural.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-neural.debug.xcconfig"; path = "Pods/Target Support Files/Pods-neural/Pods-neural.debug.xcconfig"; sourceTree = "<group>"; };
+		69787BE124E8DF127D546385 /* Pods-neuralTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-neuralTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-neuralTests/Pods-neuralTests.debug.xcconfig"; sourceTree = "<group>"; };
+		6D59509D61358314ADFB3465 /* Pods-neuralTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-neuralTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-neuralTests/Pods-neuralTests.release.xcconfig"; sourceTree = "<group>"; };
+		790E7886B7035E47DBB2FEC6 /* Pods-neural.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-neural.release.xcconfig"; path = "Pods/Target Support Files/Pods-neural/Pods-neural.release.xcconfig"; sourceTree = "<group>"; };
 		A20E4ACB1ECCBCAE00D1034D /* neural.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = neural.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20E4ACE1ECCBCAE00D1034D /* neural.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = neural.h; sourceTree = "<group>"; };
 		A20E4ACF1ECCBCAE00D1034D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A20E4AD41ECCBCAE00D1034D /* neuralTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = neuralTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20E4AD91ECCBCAE00D1034D /* neuralTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = neuralTests.swift; sourceTree = "<group>"; };
 		A20E4ADB1ECCBCAE00D1034D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		ABE6B883336B87A8D9D33EA3 /* Pods_neural.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_neural.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -36,6 +44,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				674426C8E22C268615924D6D /* Pods_neural.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -44,18 +53,30 @@
 			buildActionMask = 2147483647;
 			files = (
 				A20E4AD51ECCBCAE00D1034D /* neural.framework in Frameworks */,
+				EE9491C84C2A7E3D40C6B74B /* Pods_neuralTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6A6DB87FAD3367D538D29180 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				ABE6B883336B87A8D9D33EA3 /* Pods_neural.framework */,
+				264CE4A96B2D85C2D526C17A /* Pods_neuralTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		A20E4AC11ECCBCAE00D1034D = {
 			isa = PBXGroup;
 			children = (
 				A20E4ACD1ECCBCAE00D1034D /* neural */,
 				A20E4AD81ECCBCAE00D1034D /* neuralTests */,
 				A20E4ACC1ECCBCAE00D1034D /* Products */,
+				FE0CEA3997CCB33FCA8C512F /* Pods */,
+				6A6DB87FAD3367D538D29180 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -86,6 +107,17 @@
 			path = neuralTests;
 			sourceTree = "<group>";
 		};
+		FE0CEA3997CCB33FCA8C512F /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				67A072C92B6FC4F91A42CA3C /* Pods-neural.debug.xcconfig */,
+				790E7886B7035E47DBB2FEC6 /* Pods-neural.release.xcconfig */,
+				69787BE124E8DF127D546385 /* Pods-neuralTests.debug.xcconfig */,
+				6D59509D61358314ADFB3465 /* Pods-neuralTests.release.xcconfig */,
+			);
+			name = Pods;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -104,10 +136,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A20E4ADF1ECCBCAE00D1034D /* Build configuration list for PBXNativeTarget "neural" */;
 			buildPhases = (
+				6397ABACE83E80D34A52CB55 /* [CP] Check Pods Manifest.lock */,
 				A20E4AC61ECCBCAE00D1034D /* Sources */,
 				A20E4AC71ECCBCAE00D1034D /* Frameworks */,
 				A20E4AC81ECCBCAE00D1034D /* Headers */,
 				A20E4AC91ECCBCAE00D1034D /* Resources */,
+				77ECBD742E249F5937EEAF61 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -122,9 +156,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A20E4AE21ECCBCAE00D1034D /* Build configuration list for PBXNativeTarget "neuralTests" */;
 			buildPhases = (
+				77CBA6968FE77B7A5DAC6790 /* [CP] Check Pods Manifest.lock */,
 				A20E4AD01ECCBCAE00D1034D /* Sources */,
 				A20E4AD11ECCBCAE00D1034D /* Frameworks */,
 				A20E4AD21ECCBCAE00D1034D /* Resources */,
+				BC95630D79B347585DD6037A /* [CP] Embed Pods Frameworks */,
+				11B3FDA6B33EA24160309602 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -192,6 +229,84 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		11B3FDA6B33EA24160309602 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-neuralTests/Pods-neuralTests-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		6397ABACE83E80D34A52CB55 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		77CBA6968FE77B7A5DAC6790 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		77ECBD742E249F5937EEAF61 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-neural/Pods-neural-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		BC95630D79B347585DD6037A /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-neuralTests/Pods-neuralTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		A20E4AC61ECCBCAE00D1034D /* Sources */ = {
@@ -323,6 +438,7 @@
 		};
 		A20E4AE01ECCBCAE00D1034D /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 67A072C92B6FC4F91A42CA3C /* Pods-neural.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
@@ -342,6 +458,7 @@
 		};
 		A20E4AE11ECCBCAE00D1034D /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 790E7886B7035E47DBB2FEC6 /* Pods-neural.release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
@@ -361,6 +478,7 @@
 		};
 		A20E4AE31ECCBCAE00D1034D /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 69787BE124E8DF127D546385 /* Pods-neuralTests.debug.xcconfig */;
 			buildSettings = {
 				DEVELOPMENT_TEAM = 5VHA5U5FY8;
 				INFOPLIST_FILE = neuralTests/Info.plist;
@@ -373,6 +491,7 @@
 		};
 		A20E4AE41ECCBCAE00D1034D /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6D59509D61358314ADFB3465 /* Pods-neuralTests.release.xcconfig */;
 			buildSettings = {
 				DEVELOPMENT_TEAM = 5VHA5U5FY8;
 				INFOPLIST_FILE = neuralTests/Info.plist;
