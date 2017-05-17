@@ -119,12 +119,20 @@
 		A224374A1ECCBD5C00E2F88D /* FeedForward */ = {
 			isa = PBXGroup;
 			children = (
+				A22437C31ECCD98600E2F88D /* Metal */,
 				A224374B1ECCBDAA00E2F88D /* FeedForward.swift */,
-				A22437C11ECCD7D800E2F88D /* GPU-FeedForward.swift */,
 				A224374C1ECCBDAA00E2F88D /* Math.swift */,
-				A224374D1ECCBDAA00E2F88D /* MetalDevice.swift */,
 			);
 			name = FeedForward;
+			sourceTree = "<group>";
+		};
+		A22437C31ECCD98600E2F88D /* Metal */ = {
+			isa = PBXGroup;
+			children = (
+				A22437C11ECCD7D800E2F88D /* GPU-FeedForward.swift */,
+				A224374D1ECCBDAA00E2F88D /* MetalDevice.swift */,
+			);
+			name = Metal;
 			sourceTree = "<group>";
 		};
 		FE0CEA3997CCB33FCA8C512F /* Pods */ = {
