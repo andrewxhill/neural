@@ -11,6 +11,9 @@
 		A20E4AD51ECCBCAE00D1034D /* neural.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20E4ACB1ECCBCAE00D1034D /* neural.framework */; };
 		A20E4ADA1ECCBCAE00D1034D /* neuralTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20E4AD91ECCBCAE00D1034D /* neuralTests.swift */; };
 		A20E4ADC1ECCBCAE00D1034D /* neural.h in Headers */ = {isa = PBXBuildFile; fileRef = A20E4ACE1ECCBCAE00D1034D /* neural.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A224374E1ECCBDAA00E2F88D /* FeedForward.swift in Sources */ = {isa = PBXBuildFile; fileRef = A224374B1ECCBDAA00E2F88D /* FeedForward.swift */; };
+		A224374F1ECCBDAA00E2F88D /* Math.swift in Sources */ = {isa = PBXBuildFile; fileRef = A224374C1ECCBDAA00E2F88D /* Math.swift */; };
+		A22437501ECCBDAA00E2F88D /* MetalDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A224374D1ECCBDAA00E2F88D /* MetalDevice.swift */; };
 		EE9491C84C2A7E3D40C6B74B /* Pods_neuralTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 264CE4A96B2D85C2D526C17A /* Pods_neuralTests.framework */; };
 /* End PBXBuildFile section */
 
@@ -36,6 +39,9 @@
 		A20E4AD41ECCBCAE00D1034D /* neuralTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = neuralTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20E4AD91ECCBCAE00D1034D /* neuralTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = neuralTests.swift; sourceTree = "<group>"; };
 		A20E4ADB1ECCBCAE00D1034D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A224374B1ECCBDAA00E2F88D /* FeedForward.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FeedForward.swift; sourceTree = "<group>"; };
+		A224374C1ECCBDAA00E2F88D /* Math.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Math.swift; sourceTree = "<group>"; };
+		A224374D1ECCBDAA00E2F88D /* MetalDevice.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MetalDevice.swift; sourceTree = "<group>"; };
 		ABE6B883336B87A8D9D33EA3 /* Pods_neural.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_neural.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -92,6 +98,7 @@
 		A20E4ACD1ECCBCAE00D1034D /* neural */ = {
 			isa = PBXGroup;
 			children = (
+				A224374A1ECCBD5C00E2F88D /* FeedForward */,
 				A20E4ACE1ECCBCAE00D1034D /* neural.h */,
 				A20E4ACF1ECCBCAE00D1034D /* Info.plist */,
 			);
@@ -105,6 +112,16 @@
 				A20E4ADB1ECCBCAE00D1034D /* Info.plist */,
 			);
 			path = neuralTests;
+			sourceTree = "<group>";
+		};
+		A224374A1ECCBD5C00E2F88D /* FeedForward */ = {
+			isa = PBXGroup;
+			children = (
+				A224374B1ECCBDAA00E2F88D /* FeedForward.swift */,
+				A224374C1ECCBDAA00E2F88D /* Math.swift */,
+				A224374D1ECCBDAA00E2F88D /* MetalDevice.swift */,
+			);
+			name = FeedForward;
 			sourceTree = "<group>";
 		};
 		FE0CEA3997CCB33FCA8C512F /* Pods */ = {
@@ -186,6 +203,7 @@
 					A20E4ACA1ECCBCAE00D1034D = {
 						CreatedOnToolsVersion = 8.3.2;
 						DevelopmentTeam = 5VHA5U5FY8;
+						LastSwiftMigration = 0830;
 						ProvisioningStyle = Automatic;
 					};
 					A20E4AD31ECCBCAE00D1034D = {
@@ -313,6 +331,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A224374E1ECCBDAA00E2F88D /* FeedForward.swift in Sources */,
+				A224374F1ECCBDAA00E2F88D /* Math.swift in Sources */,
+				A22437501ECCBDAA00E2F88D /* MetalDevice.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -440,6 +461,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 67A072C92B6FC4F91A42CA3C /* Pods-neural.debug.xcconfig */;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 5VHA5U5FY8;
@@ -452,6 +474,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = gl.set.neural;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 3.0;
 			};
 			name = Debug;
@@ -460,6 +483,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 790E7886B7035E47DBB2FEC6 /* Pods-neural.release.xcconfig */;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 5VHA5U5FY8;
@@ -480,6 +504,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 69787BE124E8DF127D546385 /* Pods-neuralTests.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				DEVELOPMENT_TEAM = 5VHA5U5FY8;
 				INFOPLIST_FILE = neuralTests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
@@ -493,6 +518,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 6D59509D61358314ADFB3465 /* Pods-neuralTests.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				DEVELOPMENT_TEAM = 5VHA5U5FY8;
 				INFOPLIST_FILE = neuralTests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
@@ -521,6 +547,7 @@
 				A20E4AE11ECCBCAE00D1034D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		A20E4AE21ECCBCAE00D1034D /* Build configuration list for PBXNativeTarget "neuralTests" */ = {
 			isa = XCConfigurationList;
@@ -529,6 +556,7 @@
 				A20E4AE41ECCBCAE00D1034D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
