@@ -1,10 +1,9 @@
 //
 //  FeedForwardNeuralNetwork.swift
-//  Birdbrain
-//  A standard, simple feedforward neural network. Can use accelerate functions or metal GPU
-//  functions.
-//  Created by Jorden Hill on 9/29/15.
 //  Copyright © 2015 Jorden Hill. All rights reserved.
+//  Modified work Copyright © 2017 We are Set, Inc. All rights reserved.
+//
+//  Forked from https://github.com/jordenhill/Birdbrain/blob/63c0163e6372c1580a0abba9e9154a9ac6a9f351/LICENSE
 //
 
 ///A Feedforward Neural Network class.
@@ -23,17 +22,16 @@ public class FeedfowardNeuralNetwork {
    - Parameter activationFunction: Activation function to use
    (sigmoid, tangent, or relu).
    */
-  public init (size: [Int], activateFunction: String) {
+  public init?(size: [Int], activateFunction: String) {
     //Set initialization values.
     numLayers = size.count
     self.sizes = size
     self.useMetal = false
     self.activationFunction = activateFunction
-    
-    // Check if size and activationFunction are correct, if not, handle.
-    if (sizes.count < 2) {
-      print("Network must be at least two layers. Adding 100 neuron output layer.")
-      sizes.append(100)
+
+    // ensure we have at least 1 hidden layer
+    guard sizes.count > 2 else {
+      return nil
     }
     
     if ((activateFunction != "sigmoid") && (activateFunction != "tangent") &&
@@ -336,7 +334,3 @@ public class FeedfowardNeuralNetwork {
     weights = newWeights
   }
 }
-
-public extension FeedfowardNeuralNetwork {
-}
-

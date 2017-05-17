@@ -1,3 +1,6 @@
+//
+//  Copyright © 2015 Jorden Hill. All rights reserved.
+//  Modified work Copyright © 2017 We are Set, Inc. All rights reserved.
 
 public extension FeedfowardNeuralNetwork {
   /**Use Metal GPU functions to perform a forward pass.

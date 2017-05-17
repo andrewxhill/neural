@@ -1,7 +1,3 @@
-//  MetalDevice.swift
-//  Birdbrain
-//  A collection of swift functions that will send a message to perform the called metal function.
-
 import Foundation
 import Metal
 

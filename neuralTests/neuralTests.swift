@@ -3,7 +3,7 @@
 //  neuralTests
 //
 //  Created by Andrew Hill on 5/17/17.
-//  Copyright © 2017 Set. All rights reserved.
+//  Copyright © 2017 We are Set, Inc. All rights reserved.
 //
 
 import XCTest

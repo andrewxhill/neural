@@ -1,7 +1,7 @@
-//  Math.swift
-//  Birdbrain
-// A collection of mathematical functions that are useful for the neural network. Written using the
-// Accelerate framework to optimize speed.
+//
+//  Copyright © 2015 Jorden Hill. All rights reserved.
+//  Modified work Copyright © 2017 We are Set, Inc. All rights reserved.
+//
 
 import Accelerate
 
