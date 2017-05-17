@@ -14,6 +14,7 @@
 		A224374E1ECCBDAA00E2F88D /* FeedForward.swift in Sources */ = {isa = PBXBuildFile; fileRef = A224374B1ECCBDAA00E2F88D /* FeedForward.swift */; };
 		A224374F1ECCBDAA00E2F88D /* Math.swift in Sources */ = {isa = PBXBuildFile; fileRef = A224374C1ECCBDAA00E2F88D /* Math.swift */; };
 		A22437501ECCBDAA00E2F88D /* MetalDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A224374D1ECCBDAA00E2F88D /* MetalDevice.swift */; };
+		A22437C21ECCD7D800E2F88D /* GPU-FeedForward.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22437C11ECCD7D800E2F88D /* GPU-FeedForward.swift */; };
 		EE9491C84C2A7E3D40C6B74B /* Pods_neuralTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 264CE4A96B2D85C2D526C17A /* Pods_neuralTests.framework */; };
 /* End PBXBuildFile section */
 
@@ -42,6 +43,7 @@
 		A224374B1ECCBDAA00E2F88D /* FeedForward.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FeedForward.swift; sourceTree = "<group>"; };
 		A224374C1ECCBDAA00E2F88D /* Math.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Math.swift; sourceTree = "<group>"; };
 		A224374D1ECCBDAA00E2F88D /* MetalDevice.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MetalDevice.swift; sourceTree = "<group>"; };
+		A22437C11ECCD7D800E2F88D /* GPU-FeedForward.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GPU-FeedForward.swift"; sourceTree = "<group>"; };
 		ABE6B883336B87A8D9D33EA3 /* Pods_neural.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_neural.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -118,6 +120,7 @@
 			isa = PBXGroup;
 			children = (
 				A224374B1ECCBDAA00E2F88D /* FeedForward.swift */,
+				A22437C11ECCD7D800E2F88D /* GPU-FeedForward.swift */,
 				A224374C1ECCBDAA00E2F88D /* Math.swift */,
 				A224374D1ECCBDAA00E2F88D /* MetalDevice.swift */,
 			);
@@ -333,6 +336,7 @@
 			files = (
 				A224374E1ECCBDAA00E2F88D /* FeedForward.swift in Sources */,
 				A224374F1ECCBDAA00E2F88D /* Math.swift in Sources */,
+				A22437C21ECCD7D800E2F88D /* GPU-FeedForward.swift in Sources */,
 				A22437501ECCBDAA00E2F88D /* MetalDevice.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
