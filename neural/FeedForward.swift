@@ -129,39 +129,41 @@ public class FeedfowardNeuralNetwork {
     }
   }
 
+  fileprivate func feedforwardCore(_ input: [Float]) -> ([[Float]], [[Float]]) {
+    var zVals = [[Float]]()
+    var activations: [[Float]] = [input]
+    var layer = 1
+    var layerInput = input
+    //Compute a forward pass, hold z values and activations
+    for (b, w) in zip(biases, weights) {
+      let m = sizes[layer]
+      let n = sizes[layer - 1]
+      let z = add(mvMul(w, m: m, n: n, x: layerInput), y: b)
+      zVals.append(z)
+      switch activationFunction {
+      case "sigmoid":
+        layerInput = sigmoid(z)
+      case "tangent":
+        layerInput = tanh(z)
+      case "relu":
+        layerInput = relu(z)
+      default:
+        print("Net somehow acquired inccorect function name, using sigmoid by default")
+        activationFunction = "sigmoid"
+        layerInput = sigmoid(z)
+      }
+      layer += 1
+      activations.append(layerInput)
+    }
+    return (activations, zVals)
+  }
+
   /**Use CPU functions to perform a forward pass.
    - Parameter input: The input to the network.
    - Returns: An array of the activations at each layer of the network.
    */
   fileprivate func CPUFeedforward(_ input: [Float]) -> [[Float]] {
-    var activations = [[Float]]()
-    var inputLayer = input
-    var layer = 1
-    
-    for (b,w) in zip(biases,weights) {
-      let n = sizes[layer - 1]
-      let m = sizes[layer]
-      
-      switch activationFunction {
-      case "sigmoid":
-        activations.append(sigmoid(add(mvMul(w, m: m, n: n, x: inputLayer), y: b)))
-      case "tangent":
-        activations.append(tanh(add(mvMul(w, m: m, n: n, x: inputLayer), y: b)))
-      case "relu":
-        activations.append(relu(add(mvMul(w, m: m, n: n, x: inputLayer), y: b)))
-      default:
-        print("Net somehow acquired inccorect function name, using sigmoid by default.")
-        activationFunction = "sigmoid"
-        activations.append(sigmoid(add(mvMul(w, m: m, n: n, x: inputLayer), y: b)))
-      }
-      
-      layer += 1
-      
-      // Get input from last layer.
-      inputLayer = activations[activations.endIndex - 1]
-    }
-    
-    return activations
+    return feedforwardCore(input).0
   }
   
   //MARK: Backward pass
@@ -198,12 +200,8 @@ public class FeedfowardNeuralNetwork {
     var nablaW = [[Float]]()
     var nablaB = [[Float]]()
     var delta = [Float]()
-    var layer = 1
-    var m: Int
-    var n: Int
     var zVals = [[Float]]()
     var activations: [[Float]] = [input]
-    var layerInput = input
     
     for w in weights {
       nablaW.append([Float](repeating: 0.0, count: w.count))
@@ -212,33 +210,9 @@ public class FeedfowardNeuralNetwork {
     for b in biases {
       nablaB.append([Float](repeating: 0.0, count: b.count))
     }
-    
-    //Compute a forward pass, hold z values and activations
-    for (b, w) in zip(biases, weights) {
-      m = sizes[layer]
-      n = sizes[layer - 1]
-      let z = add(mvMul(w, m: m, n: n, x: layerInput), y: b)
-      
-      zVals.append(z)
-      
-      switch activationFunction {
-      case "sigmoid":
-        layerInput = sigmoid(z)
-      case "tangent":
-        layerInput = tanh(z)
-      case "relu":
-        layerInput = relu(z)
-      default:
-        print("Net somehow acquired inccorect function name, using sigmoid by default")
-        activationFunction = "sigmoid"
-        layerInput = sigmoid(z)
-      }
-      
-      layer += 1
-      
-      activations.append(layerInput)
-    }
 
+    // Feedforward step
+    (activations, zVals) = feedforwardCore(input)
 
     switch (costFunction) {
     case "QuadraticError": delta = QuadraticError(activations, target, zVals)

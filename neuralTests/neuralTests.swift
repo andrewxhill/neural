@@ -53,9 +53,9 @@ class neuralTests: XCTestCase {
       network.backpropagate(input, target: [target], learningRate: 0.15)
     }
     // next we run predictions on inputs and see if they reasonable (with 0.2) match our expected result
-    XCTAssert(network.feedforward([1,0,0]).last![0] < 0.2)
-    XCTAssert(abs(network.feedforward([0,1,0]).last![0] - 0.5) < 0.2)
-    XCTAssert(network.feedforward([0,0,1]).last![0] > 0.8)
+    XCTAssert(network.feedforward([1,0,0]).last![0] < 0.3)
+    XCTAssert(abs(network.feedforward([0,1,0]).last![0] - 0.5) < 0.3)
+    XCTAssert(network.feedforward([0,0,1]).last![0] > 0.7)
 
     // we can also export the weights and biases of the trained network, which should match our expected
     // dimensions. 
