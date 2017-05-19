@@ -6,10 +6,6 @@
 //  Forked from https://github.com/jordenhill/Birdbrain/blob/63c0163e6372c1580a0abba9e9154a9ac6a9f351/LICENSE
 //
 
-public func QuadraticError(_ activations: [Float], _ target: [Float], _ y: [Float]) -> [Float] {
-  return mul(sub(activations, y: target), y: y)
-}
-
 ///A Feedforward Neural Network class.
 public class FeedfowardNeuralNetwork {
   var numLayers: Int
@@ -20,7 +16,7 @@ public class FeedfowardNeuralNetwork {
   var activationFunction: String
   var GPU: MetalDevice!
 
-  var costFunction: ([Float], [Float], [Float]) -> [Float]
+  var costFunction: String
 
   /**Constructor for Feedforward Neural Network.
    - Parameter sizes: The number of layers and size of each layer in the network.
@@ -28,7 +24,7 @@ public class FeedfowardNeuralNetwork {
    - Parameter activationFunction: Activation function to use
    (sigmoid, tangent, or relu).
    */
-  public init?(size: [Int], activateFunction: String, costFunction: @escaping ([Float], [Float], [Float]) -> [Float] = QuadraticError) {
+  public init?(size: [Int], activateFunction: String, costFunction: String = "QuadraticError") {
     //Set initialization values.
     numLayers = size.count
     self.sizes = size
@@ -242,22 +238,11 @@ public class FeedfowardNeuralNetwork {
       
       activations.append(layerInput)
     }
-    
-    //Create delta for last layer based on output, do a backward pass
-    switch activationFunction {
-    case "sigmoid":
-      delta = costFunction(activations[activations.endIndex - 1], target, sigmoidPrime(zVals[zVals.endIndex - 1]))
-    case "tangent":
-      delta = costFunction(activations[activations.endIndex - 1], target, tanhPrime(zVals[zVals.endIndex - 1]))
-    case "relu":
-      delta = costFunction(activations[activations.endIndex - 1], target, reluPrime(zVals[zVals.endIndex - 1]))
-    default:
-      print("Net somehow acquired inccorect function name, using sigmoid by default.")
-      activationFunction = "sigmoid"
-      delta = costFunction(
-        activations[activations.endIndex - 1],
-        target,
-        sigmoidPrime(zVals[zVals.endIndex - 1]))
+
+
+    switch (costFunction) {
+    case "QuadraticError": delta = QuadraticError(activations, target, zVals)
+    default: delta = QuadraticError(activations, target, zVals)
     }
     
     nablaB[nablaB.endIndex - 1] = delta
@@ -328,3 +313,5 @@ public class FeedfowardNeuralNetwork {
     weights = newWeights
   }
 }
+
+

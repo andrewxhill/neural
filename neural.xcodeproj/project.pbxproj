@@ -19,6 +19,7 @@
 		A29DB9431ECF5F29009B9125 /* GPU-LSTM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29DB9421ECF5F29009B9125 /* GPU-LSTM.swift */; };
 		A29DB9451ECF60A8009B9125 /* RNN.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29DB9441ECF60A8009B9125 /* RNN.swift */; };
 		A29DB9471ECF60C4009B9125 /* GPU-RNN.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29DB9461ECF60C4009B9125 /* GPU-RNN.swift */; };
+		A29DB9491ECF7798009B9125 /* CostFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29DB9481ECF7798009B9125 /* CostFunctions.swift */; };
 		EE9491C84C2A7E3D40C6B74B /* Pods_neuralTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 264CE4A96B2D85C2D526C17A /* Pods_neuralTests.framework */; };
 /* End PBXBuildFile section */
 
@@ -52,6 +53,7 @@
 		A29DB9421ECF5F29009B9125 /* GPU-LSTM.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GPU-LSTM.swift"; sourceTree = "<group>"; };
 		A29DB9441ECF60A8009B9125 /* RNN.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RNN.swift; sourceTree = "<group>"; };
 		A29DB9461ECF60C4009B9125 /* GPU-RNN.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GPU-RNN.swift"; sourceTree = "<group>"; };
+		A29DB9481ECF7798009B9125 /* CostFunctions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CostFunctions.swift; sourceTree = "<group>"; };
 		ABE6B883336B87A8D9D33EA3 /* Pods_neural.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_neural.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -129,6 +131,7 @@
 			children = (
 				A22437C31ECCD98600E2F88D /* Metal */,
 				A224374B1ECCBDAA00E2F88D /* FeedForward.swift */,
+				A29DB9481ECF7798009B9125 /* CostFunctions.swift */,
 				A29DB9401ECF5F03009B9125 /* LSTM.swift */,
 				A29DB9441ECF60A8009B9125 /* RNN.swift */,
 				A224374C1ECCBDAA00E2F88D /* Math.swift */,
@@ -354,6 +357,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A29DB9491ECF7798009B9125 /* CostFunctions.swift in Sources */,
 				A224374E1ECCBDAA00E2F88D /* FeedForward.swift in Sources */,
 				A29DB9411ECF5F03009B9125 /* LSTM.swift in Sources */,
 				A29DB9431ECF5F29009B9125 /* GPU-LSTM.swift in Sources */,
