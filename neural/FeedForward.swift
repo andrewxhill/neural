@@ -28,7 +28,7 @@ public class FeedfowardNeuralNetwork {
    - Parameter activationFunction: Activation function to use
    (sigmoid, tangent, or relu).
    */
-  public init?(size: [Int], activateFunction: String, costFunction: @escaping ([Float], [Float], [Float]) -> [Float]) {
+  public init?(size: [Int], activateFunction: String, costFunction: @escaping ([Float], [Float], [Float]) -> [Float] = QuadraticError) {
     //Set initialization values.
     numLayers = size.count
     self.sizes = size

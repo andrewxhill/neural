@@ -135,7 +135,7 @@ class neuralTests: XCTestCase {
     let outputDimension = [2]
     let hiddenLayerDimensions = [8,4]
     let ourSizes = inputDimension + hiddenLayerDimensions + outputDimension
-    let network: FeedfowardNeuralNetwork = FeedfowardNeuralNetwork(size: ourSizes, activateFunction: "sigmoid", costFunction: QuadraticError)!
+    let network: FeedfowardNeuralNetwork = FeedfowardNeuralNetwork(size: ourSizes, activateFunction: "sigmoid")!
 
     let activitySegments = 250
     for _ in 0..<activitySegments {
