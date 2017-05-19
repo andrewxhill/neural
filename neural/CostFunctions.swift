@@ -1,23 +1,33 @@
 //  Copyright © 2017 We are Set, Inc. All rights reserved.
 
 extension FeedfowardNeuralNetwork {
-  func QuadraticError(_ activations: [[Float]], _ target: [Float], _ zVals: [[Float]]) -> [Float] {
+  func QuadraticError(_ inputs: [[Float]], _ target: [Float],
+                      _ z: [[Float]]) -> [Float] {
     var delta = [Float]()
-    //Create delta for last layer based on output, do a backward pass
+    // Create delta for last layer based on output, prior to backward pass
     switch activationFunction {
     case "sigmoid":
-      delta = mul(sub(activations[activations.endIndex - 1], y: target), y: sigmoidPrime(zVals[zVals.endIndex - 1]))
+      delta = mul(sub(inputs[inputs.endIndex - 1], y: target),
+                  y: sigmoidPrime(z[z.endIndex - 1]))
     case "tangent":
-      delta = mul(sub(activations[activations.endIndex - 1], y: target), y: tanhPrime(zVals[zVals.endIndex - 1]))
+      delta = mul(sub(inputs[inputs.endIndex - 1], y: target),
+                  y: tanhPrime(z[z.endIndex - 1]))
     case "relu":
-      delta = mul(sub(activations[activations.endIndex - 1], y: target), y: reluPrime(zVals[zVals.endIndex - 1]))
+      delta = mul(sub(inputs[inputs.endIndex - 1], y: target),
+                  y: reluPrime(z[z.endIndex - 1]))
     default:
-      print("Net somehow acquired inccorect function name, using sigmoid by default.")
+      print("Net somehow acquired inccorect function name, using sigmoid.")
       activationFunction = "sigmoid"
-      delta = mul(sub(
-        activations[activations.endIndex - 1],
-        y: target), y: sigmoidPrime(zVals[zVals.endIndex - 1]))
+      delta = mul(sub(inputs[inputs.endIndex - 1], y: target),
+                  y: sigmoidPrime(z[z.endIndex - 1]))
     }
+    return delta
+  }
+
+  func CrossEntropyError(_ inputs: [[Float]], _ target: [Float]) -> [Float] {
+    /// Create delta for last layer based on output, prior to backward pass
+    /// Reference: https://arxiv.org/abs/1702.05659
+    let delta: [Float] = sub(inputs[inputs.endIndex - 1], y: target)
     return delta
   }
 }

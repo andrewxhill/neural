@@ -215,6 +215,7 @@ public class FeedfowardNeuralNetwork {
     (activations, zVals) = feedforwardCore(input)
 
     switch (costFunction) {
+    case "CrossEntropyError": delta = CrossEntropyError(activations, target)
     case "QuadraticError": delta = QuadraticError(activations, target, zVals)
     default: delta = QuadraticError(activations, target, zVals)
     }
@@ -224,9 +225,11 @@ public class FeedfowardNeuralNetwork {
     
     for l in 2 ..< numLayers {
       let z = zVals[zVals.endIndex - l]
-      let partialDelta = mvMul(weights[weights.endIndex - l + 1], m: sizes[sizes.endIndex - l],
-                               n: sizes[sizes.endIndex - l + 1], x: delta)
-      
+      let partialDelta = mvMul(weights[weights.endIndex - l + 1],
+                               m: sizes[sizes.endIndex - l],
+                               n: sizes[sizes.endIndex - l + 1],
+                               x: delta)
+
       switch activationFunction {
       case "sigmoid":
         delta = mul(partialDelta, y: sigmoidPrime(z))
@@ -235,7 +238,7 @@ public class FeedfowardNeuralNetwork {
       case "relu":
         delta = mul(partialDelta, y: reluPrime(z))
       default:
-        print("Net somehow acquired inccorect function name, using sigmoid by default.")
+        print("Net somehow acquired inccorect function name, using sigmoid.")
         activationFunction = "sigmoid"
         delta = mul(partialDelta, y: sigmoidPrime(z))
       }
@@ -243,7 +246,7 @@ public class FeedfowardNeuralNetwork {
       nablaB[nablaB.endIndex - l] = delta
       nablaW[nablaW.endIndex - l] = outer(delta, y: activations[activations.endIndex - l - 1])
     }
-    
+
     return (nablaB, nablaW)
   }
     
