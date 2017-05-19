@@ -41,7 +41,6 @@ open class RNN {
 
   /**Do a feedforward pass on the RNN.
    - Parameter input: Input to RNN.
-   - Parameter useMetal: Indicate whether to use metal GPU functions.
    - Returns: An array tuple of the hidden states and outputs.
    */
   open func feedforward(_ input: [[Float]])
