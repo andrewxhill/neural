@@ -6,6 +6,10 @@
 //  Forked from https://github.com/jordenhill/Birdbrain/blob/63c0163e6372c1580a0abba9e9154a9ac6a9f351/LICENSE
 //
 
+public func QuadraticError(_ activations: [Float], _ target: [Float], _ y: [Float]) -> [Float] {
+  return mul(sub(activations, y: target), y: y)
+}
+
 ///A Feedforward Neural Network class.
 public class FeedfowardNeuralNetwork {
   var numLayers: Int
@@ -15,19 +19,22 @@ public class FeedfowardNeuralNetwork {
   var useMetal: Bool
   var activationFunction: String
   var GPU: MetalDevice!
-  
+
+  var costFunction: ([Float], [Float], [Float]) -> [Float]
+
   /**Constructor for Feedforward Neural Network.
    - Parameter sizes: The number of layers and size of each layer in the network.
    - Parameter useMetal: Indicate whether to use Metal functions or not.
    - Parameter activationFunction: Activation function to use
    (sigmoid, tangent, or relu).
    */
-  public init?(size: [Int], activateFunction: String) {
+  public init?(size: [Int], activateFunction: String, costFunction: @escaping ([Float], [Float], [Float]) -> [Float]) {
     //Set initialization values.
     numLayers = size.count
     self.sizes = size
     self.useMetal = false
     self.activationFunction = activateFunction
+    self.costFunction = costFunction
 
     // ensure we have at least 1 hidden layer
     guard sizes.count > 2 else {
@@ -183,7 +190,8 @@ public class FeedfowardNeuralNetwork {
       biases[l] = sub(biases[l], y: mul(nablaB[l], c: learningRate))
     }
   }
-  
+
+
   /**Backpropagation helper function.
    - Parameter input: Input to neural network.
    - Parameter target: Target output of the network.
@@ -230,19 +238,6 @@ public class FeedfowardNeuralNetwork {
         layerInput = sigmoid(z)
       }
       
-      switch activationFunction {
-      case "sigmoid":
-        layerInput = sigmoid(z)
-      case "tangent":
-        layerInput = tanh(z)
-      case "relu":
-        layerInput = relu(z)
-      default:
-        print("Net somehow acquired inccorect function name, using sigmoid by default.")
-        activationFunction = "sigmoid"
-        layerInput = sigmoid(z)
-      }
-      
       layer += 1
       
       activations.append(layerInput)
@@ -251,19 +246,18 @@ public class FeedfowardNeuralNetwork {
     //Create delta for last layer based on output, do a backward pass
     switch activationFunction {
     case "sigmoid":
-      delta = mul(sub(activations[activations.endIndex - 1], y: target),
-                  y: sigmoidPrime(zVals[zVals.endIndex - 1]))
+      delta = costFunction(activations[activations.endIndex - 1], target, sigmoidPrime(zVals[zVals.endIndex - 1]))
     case "tangent":
-      delta = mul(sub(activations[activations.endIndex - 1], y: target),
-                  y: tanhPrime(zVals[zVals.endIndex - 1]))
+      delta = costFunction(activations[activations.endIndex - 1], target, tanhPrime(zVals[zVals.endIndex - 1]))
     case "relu":
-      delta = mul(sub(activations[activations.endIndex - 1], y: target),
-                  y: reluPrime(zVals[zVals.endIndex - 1]))
+      delta = costFunction(activations[activations.endIndex - 1], target, reluPrime(zVals[zVals.endIndex - 1]))
     default:
       print("Net somehow acquired inccorect function name, using sigmoid by default.")
       activationFunction = "sigmoid"
-      delta = mul(sub(activations[activations.endIndex - 1], y: target),
-                  y: sigmoidPrime(zVals[zVals.endIndex - 1]))
+      delta = costFunction(
+        activations[activations.endIndex - 1],
+        target,
+        sigmoidPrime(zVals[zVals.endIndex - 1]))
     }
     
     nablaB[nablaB.endIndex - 1] = delta
