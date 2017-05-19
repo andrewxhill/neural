@@ -30,4 +30,9 @@ extension FeedfowardNeuralNetwork {
     let delta: [Float] = sub(inputs[inputs.endIndex - 1], y: target)
     return delta
   }
+
+  func SquaredError(_ inputs: [[Float]], _ target: [Float]) -> [Float] {
+    let output = inputs[inputs.endIndex - 1]
+    return square(sub(target, y: output))
+  }
 }

@@ -216,6 +216,7 @@ public class FeedfowardNeuralNetwork {
 
     switch (costFunction) {
     case "CrossEntropyError": delta = CrossEntropyError(activations, target)
+    case "SquaredError": delta = SquaredError(activations, target)
     case "QuadraticError": delta = QuadraticError(activations, target, zVals)
     default: delta = QuadraticError(activations, target, zVals)
     }
