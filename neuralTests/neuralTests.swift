@@ -21,6 +21,23 @@ class neuralTests: XCTestCase {
         super.tearDown()
     }
 
+  func testIrisDataset() {
+    /// Create Network with a 4-Neuron input layer, 1 16-Neuron hidden layer,
+    /// and a 3-Neuron output layer
+    /// Input[4] -> Dense[16] -> Dense[3]
+    let inputDim = [4]
+    let hiddenDim = [16]
+    let outputDim = [3]
+
+    // Our layer dimensions will be [4, 16, 3]
+    let sizes = inputDim + hiddenDim + outputDim
+    let network = FeedfowardNeuralNetwork(size: sizes,
+                                          activateFunction: "sigmoid",
+                                          costFunction: "QuadraticError")!
+
+
+  }
+
   func testTrainFeedForward() {
     // Create a network with 3 inputs, one hidden layer of 6 neurons, and an output array with 1 value
     let inputDimension = [3]
