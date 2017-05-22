@@ -263,16 +263,22 @@ public func rand_gauss() -> Float {
   }
 }
 
-/**Normal distribution random for initializing weights.
+/**Uniform distribution random for initializing weights.
  - Parameter n: Number of connections from previous layer.
- - Returns: A uniform distribution between the interval [-1/sqrt(n),1/sqrt(n)].
+ - Returns: A uniform distribution between the interval [-1/sqrt(n), 1/sqrt(n)].
  */
 func initRand(_ n: Int) -> Float {
   let ARC4RANDOM_MAX: Float = 0x100000000
   let b = sqrtf(Float(1 / (Float(n))))
   let range = b - (-b)
-  
+
   return ((Float(arc4random()) / Float(ARC4RANDOM_MAX)) * range - b)
+}
+
+func uniform(_ lo: Float = -1, hi: Float = 1) -> Float {
+  let ARC4RANDOM_MAX: Float = 0x100000000
+  let range = hi - lo
+  return ((Float(arc4random()) / Float(ARC4RANDOM_MAX)) * range + lo)
 }
 
 //MARK: Activation Functions
